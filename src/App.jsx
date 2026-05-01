@@ -7,16 +7,17 @@ import {
 } from 'lucide-react';
 
 // ──────────────────────────────────────────────────────────
-// STORAGE LAYER
+// STORAGE LAYER (localStorage with a namespace prefix)
 // ──────────────────────────────────────────────────────────
+const STORAGE_PREFIX = 'kidzone:';
 const sget = async (key, fallback) => {
   try {
-    const v = localStorage.getItem(key);
-    return v != null ? JSON.parse(v) : fallback;
+    const raw = localStorage.getItem(STORAGE_PREFIX + key);
+    return raw ? JSON.parse(raw) : fallback;
   } catch { return fallback; }
 };
 const sset = async (key, value) => {
-  try { localStorage.setItem(key, JSON.stringify(value)); }
+  try { localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(value)); }
   catch (e) { console.error('storage set failed', key, e); }
 };
 
